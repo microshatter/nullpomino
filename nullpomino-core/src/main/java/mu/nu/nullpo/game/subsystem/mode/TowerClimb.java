@@ -73,6 +73,7 @@ public class TowerClimb extends AbstractMode {
     private int speed_rank_locked_until;
     private boolean last_rank_change_was_promote;
     private int promotion_fatigue;
+    private boolean hyperspeed;
 
     // Mods
     // 0 = disabled, 1 = enabled, 2 = reverse
@@ -132,6 +133,7 @@ public class TowerClimb extends AbstractMode {
         garbageEntries = new ArrayList<>();
         current_floor = 1;
         game_started = false;
+        hyperspeed = false;
 
         if (owner.replayMode) {
             loadSetting(owner.replayProp);
@@ -297,6 +299,7 @@ public class TowerClimb extends AbstractMode {
 
             if (engine.ctrl.isPush(Controller.BUTTON_A) && (menuTime >= 5)) {
                 engine.playSE("decide");
+                owner.bgmStatus.bgm = current_floor - 1;
                 return false;
             }
 
@@ -310,6 +313,7 @@ public class TowerClimb extends AbstractMode {
             menuCursor = -1;
 
             if (menuTime >= 60) {
+                owner.bgmStatus.bgm = current_floor - 1;
                 return false;
             }
         }
@@ -333,15 +337,18 @@ public class TowerClimb extends AbstractMode {
         setSpeed(engine);
         if (mod_as == 2) {
             for (int i = 0; i < 10; i++) {
-                engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
+                // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
+                recieveAttack(engine, 1);
             }
         }
         if (mod_in == 2) {
             for (int i = 0; i < 3; i++) {
-                engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
+                // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
+                recieveAttack(engine, 1);
             }
         }
         game_started = true;
+        owner.bgmStatus.bgm = 0;
     }
 
     @Override
@@ -515,6 +522,15 @@ public class TowerClimb extends AbstractMode {
             }
     
             speed_rank = (int)(rank + speed_exp / (4 * rank));
+            if (hyperspeed) {
+                if (speed_rank <= 6) {
+                    hyperspeed = false;
+                }
+            } else {
+                if (speed_rank >= SpeedrunReq[current_floor] && SpeedrunReq[current_floor] > 0) {
+                    hyperspeed = true;
+                }
+            }
     
             float o = altitude;
             int floor = getFloorLevel(engine, o);
@@ -539,6 +555,17 @@ public class TowerClimb extends AbstractMode {
                 engine.playSE("levelup");
             }
             current_floor = floor;
+            if (floor >= 10 && hyperspeed) {
+                hyperspeed = false;
+                engine.playSE("excellent");
+            }
+            if (hyperspeed) {
+                owner.bgmStatus.bgm = 10;
+                engine.framecolor = GameEngine.FRAME_COLOR_YELLOW;
+            } else {
+                owner.bgmStatus.bgm = current_floor - 1;
+                engine.framecolor = GameEngine.FRAME_COLOR_BLUE;
+            }
         }
         
         updateGravity(engine);
