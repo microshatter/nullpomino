@@ -205,7 +205,19 @@ public class TowerClimb extends AbstractMode {
     }
 
     private void updateGravity(GameEngine engine) {
-        engine.speed.gravity = (int)((0.02 + (0.0005 * (engine.statistics.time / 60.0))) * engine.speed.denominator);
+        if (mod_gv == 2) {
+            engine.speed.gravity = -1;
+            engine.speed.lockDelay = GravRevLockDelay[current_floor];
+        } else {
+            float final_gv = (float)((0.02 + (0.0005 * (engine.statistics.time / 60.0))));
+            if (mod_gv == 1) {
+                for (int i = 1; i <= current_floor; i++) {
+                    final_gv += GravityBumps[i];
+                }
+                engine.speed.lockDelay = GravLockDelay[current_floor];
+            }
+            engine.speed.gravity = (int) (final_gv * engine.speed.denominator);
+        }
     }
 
     private String returnModEnableStatus(int var) {
