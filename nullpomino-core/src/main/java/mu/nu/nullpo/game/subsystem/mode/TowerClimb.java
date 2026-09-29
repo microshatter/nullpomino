@@ -126,7 +126,7 @@ public class TowerClimb extends AbstractMode {
         b2b = 0;
         lastEvent = EVENT_NONE;
         as_previous_action = EVENT_NONE;
-        as_previous_action_piece = Piece.PIECE_O;
+        as_previous_action_piece = 0;
         last_rank_change_was_promote = false;
         promotion_fatigue = 0;
         speed_rank_locked_until = 0;
@@ -159,15 +159,27 @@ public class TowerClimb extends AbstractMode {
     }
 
     private void garbagerising(GameEngine engine, int lines) {
-        int valid_lines = lines;
-        if (valid_lines > garbage) {
-            valid_lines = garbage;
+        int remaining_lines = lines;
+        while (getTotalAmount(engine) > 0 && remaining_lines > 0) {
+            engine.field.addSingleHoleGarbage(lastHole, PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
+            remaining_lines -= 1;
+            int groupGarbageRemain = garbageEntries.get(0) - 1;
+            garbageEntries.set(0, groupGarbageRemain);
+            if (groupGarbageRemain <= 0) {
+                garbageEntries.removeFirst();
+                lastHole = engine.random.nextInt(engine.field.getWidth());
+            }
         }
-        if (valid_lines <= 0) return;
-        engine.field.addSingleHoleGarbage(lastHole, PLAYER_COLOR_BLOCK, engine.getSkin(), valid_lines);
-        lastHole = engine.random.nextInt(engine.field.getWidth());
-        garbage -= valid_lines;
-        if (garbage < 0) garbage = 0;
+        garbage = getTotalAmount(engine);
+        // int valid_lines = lines;
+        // if (valid_lines > garbage) {
+        //     valid_lines = garbage;
+        // }
+        // if (valid_lines <= 0) return;
+        // engine.field.addSingleHoleGarbage(lastHole, PLAYER_COLOR_BLOCK, engine.getSkin(), valid_lines);
+        // lastHole = engine.random.nextInt(engine.field.getWidth());
+        // garbage -= valid_lines;
+        // if (garbage < 0) garbage = 0;
     }
 
     private int getTotalAmount(GameEngine engine) {
@@ -413,7 +425,7 @@ public class TowerClimb extends AbstractMode {
             
                 switch(lastEvent) {
                 case EVENT_SINGLE:
-                    receiver.drawMenuFont(engine, playerID, 2, 21, "SINGLE", EventReceiver.COLOR_DARKBLUE);
+                    receiver.drawMenuFont(engine, playerID, 2, 21, ((mod_as == 2) ? "VOID" : "SINGLE"), EventReceiver.COLOR_DARKBLUE);
                     break;
                 case EVENT_DOUBLE:
                     receiver.drawMenuFont(engine, playerID, 2, 21, "DOUBLE", EventReceiver.COLOR_BLUE);
@@ -451,22 +463,21 @@ public class TowerClimb extends AbstractMode {
                     break;
                 }
             
-                if(lastCombo >= 2) {
+                if (lastCombo >= 2) {
                     receiver.drawMenuFont(engine, playerID, 2, 22, (lastCombo - 1) + "COMBO", EventReceiver.COLOR_CYAN);
                 }
+            }
+            if (garbage > 0) {
+                int x = receiver.getFieldDisplayPositionX(engine, playerID);
+                int y = receiver.getFieldDisplayPositionY(engine, playerID);
+                int fontColor = EventReceiver.COLOR_WHITE;
 
-                if(garbage > 0) {
-                    int x = receiver.getFieldDisplayPositionX(engine, playerID);
-                    int y = receiver.getFieldDisplayPositionY(engine, playerID);
-                    int fontColor = EventReceiver.COLOR_WHITE;
+                if (garbage >= 1) fontColor = EventReceiver.COLOR_YELLOW;
+                if (garbage >= 3) fontColor = EventReceiver.COLOR_ORANGE;
+                if (garbage >= 4) fontColor = EventReceiver.COLOR_RED;
 
-                    if (garbage >= 1) fontColor = EventReceiver.COLOR_YELLOW;
-                    if (garbage >= 3) fontColor = EventReceiver.COLOR_ORANGE;
-                    if (garbage >= 4) fontColor = EventReceiver.COLOR_RED;
-
-                    String strTempGarbage = String.format("%5d", garbage);
-                    receiver.drawDirectFont(engine, playerID, x + 96, y + 372, strTempGarbage, fontColor);
-                }
+                String strTempGarbage = String.format("%5d", garbage);
+                receiver.drawDirectFont(engine, playerID, x + 96, y + 372, strTempGarbage, fontColor);
             }
         }
     }
@@ -718,6 +729,7 @@ public class TowerClimb extends AbstractMode {
                     }
                     lastEvent = EVENT_NONE;
                     as_last_spin_zero = true;
+                    as_previous_action = EVENT_NONE;
                 }
             }
             
