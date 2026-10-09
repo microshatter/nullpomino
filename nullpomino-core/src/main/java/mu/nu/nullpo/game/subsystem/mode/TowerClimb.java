@@ -36,7 +36,9 @@ public class TowerClimb extends AbstractMode {
                              EVENT_TSPIN_TRIPLE = 8,
                              EVENT_TSPIN_DOUBLE_MINI = 9,
                              EVENT_TSPIN_EZ = 10,
-                             EVENT_TSPIN_TRIPLE_MINI = 11;
+                             EVENT_TSPIN_TRIPLE_MINI = 11,
+                             EVENT_TSPIN_ZERO_MINI = 12,
+							 EVENT_TSPIN_ZERO = 13;
 
     private final int[] COMBO_ATTACK_TABLE = {0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5};
 
@@ -57,6 +59,8 @@ public class TowerClimb extends AbstractMode {
     private int garbageSent;
     private List<Integer> garbageEntries;
     private int lastHole;
+    private int garbage_inteval;
+    private int garbage_rising_amount;
 
     private int lastEvent;
     private int lastCombo;
@@ -119,6 +123,8 @@ public class TowerClimb extends AbstractMode {
 
         garbageSent = 0;
         garbage = 0;
+        garbage_inteval = 6;
+        garbage_rising_amount = 0;
         altitude = 0.0f;
         speed_rank = 1;
         speed_exp = 0;
@@ -147,6 +153,7 @@ public class TowerClimb extends AbstractMode {
     protected void saveSetting(CustomProperties prop) {}
     
     private void sendAttack(GameEngine engine, int amount) {
+        if (amount <= 0) return;
         float alt_add = 0.25f * speed_rank * amount;
 
         altitude_bonus += alt_add;
@@ -154,8 +161,26 @@ public class TowerClimb extends AbstractMode {
     }
         
     private void recieveAttack(GameEngine engine, int amount) {
+        if (amount <= 0) return;
         garbageEntries.add(amount);
         garbage += amount;
+    }
+
+    private int garbagecancel(GameEngine engine, int amount) {
+        int remaining_lines = amount;
+        int cancelled = 0;
+        while (getTotalAmount(engine) > 0 && remaining_lines > 0) {
+            cancelled++;
+            remaining_lines--;
+            int groupGarbageRemain = garbageEntries.get(0) - 1;
+            garbageEntries.set(0, groupGarbageRemain);
+            if (groupGarbageRemain <= 0) {
+                garbageEntries.removeFirst();
+                lastHole = engine.random.nextInt(engine.field.getWidth());
+            }
+        }
+        garbage = getTotalAmount(engine);
+        return cancelled;
     }
 
     private void garbagerising(GameEngine engine, int lines) {
@@ -171,15 +196,7 @@ public class TowerClimb extends AbstractMode {
             }
         }
         garbage = getTotalAmount(engine);
-        // int valid_lines = lines;
-        // if (valid_lines > garbage) {
-        //     valid_lines = garbage;
-        // }
-        // if (valid_lines <= 0) return;
-        // engine.field.addSingleHoleGarbage(lastHole, PLAYER_COLOR_BLOCK, engine.getSkin(), valid_lines);
-        // lastHole = engine.random.nextInt(engine.field.getWidth());
-        // garbage -= valid_lines;
-        // if (garbage < 0) garbage = 0;
+        engine.playSE("garbage");
     }
 
     private int getTotalAmount(GameEngine engine) {
@@ -398,15 +415,24 @@ public class TowerClimb extends AbstractMode {
             receiver.drawScoreFont(engine, playerID, 0, 13, GeneralUtil.getTime(time));
             
             receiver.drawScoreFont(engine, playerID, 0, 15, "B2B", EventReceiver.COLOR_BLUE);
-            int b2bcolor = EventReceiver.COLOR_RED;
+            int b2bcolor = (mod_as != 2) ? EventReceiver.COLOR_RED : EventReceiver.COLOR_PINK;
             if (b2b < 4) {
                 b2bcolor = EventReceiver.COLOR_WHITE;
             } else if (b2b < 8) {
                 b2bcolor = EventReceiver.COLOR_CYAN;
+                if (mod_as == 2) {
+                    b2bcolor = EventReceiver.COLOR_PURPLE;
+                }
             } else if (b2b < 12) {
                 b2bcolor = EventReceiver.COLOR_GREEN;
+                if (mod_as == 2) {
+                    b2bcolor = EventReceiver.COLOR_PURPLE;
+                }
             } else if (b2b < 24) {
                 b2bcolor = EventReceiver.COLOR_YELLOW;
+                if (mod_as == 2) {
+                    b2bcolor = EventReceiver.COLOR_PURPLE;
+                }
             }
             receiver.drawScoreFont(engine, playerID, 0, 16, String.valueOf(b2b), b2bcolor);
             
@@ -578,6 +604,7 @@ public class TowerClimb extends AbstractMode {
                 engine.playSE("levelup");
             }
             current_floor = floor;
+            
             if (floor >= 10 && hyperspeed) {
                 hyperspeed = false;
                 engine.playSE("excellent");
@@ -589,9 +616,24 @@ public class TowerClimb extends AbstractMode {
                 owner.bgmStatus.bgm = current_floor - 1;
                 engine.framecolor = GameEngine.FRAME_COLOR_BLUE;
             }
+
+            // Garbage related
+            if (garbage_rising_amount > 0) {
+                garbage_inteval = Math.max(0, --garbage_inteval);
+                if (garbage_inteval <= 0) {
+                    if (getTotalAmount(engine) <= 0) {
+                        garbage_rising_amount = 0;
+                    } else {
+                        garbagerising(engine, 1);
+                        garbage_rising_amount--;
+                    }
+                    garbage_inteval = 6;
+                }
+            }
         }
         
         updateGravity(engine);
+        garbage = getTotalAmount(engine);
     }
 
     @Override 
@@ -688,15 +730,8 @@ public class TowerClimb extends AbstractMode {
             int original_attack = pts;
             int cancelled = 0;
             if (mod_dh != 2 && garbage > 0) {
-                garbage -= pts;
-                if (garbage < 0) {
-                    pts = Math.abs(garbage);
-                    cancelled = original_attack - pts;
-                    garbage = 0;
-                } else {
-                    cancelled = pts;
-                    pts = 0;
-                }
+                cancelled = garbagecancel(engine, pts);
+                pts = original_attack - cancelled;
             }
 
             if (pts > 0) {
@@ -714,7 +749,9 @@ public class TowerClimb extends AbstractMode {
 
         if (lines <= 0) {
             if (engine.tspin) {
+                
                 if (mod_as != 0) {
+                    lastEvent = EVENT_TSPIN_ZERO;
                     if (current_tspin == as_last_spin_zero) {
                         switch (mod_as) {
                             case 1:
@@ -727,14 +764,17 @@ public class TowerClimb extends AbstractMode {
                                 break;
                         }
                     }
-                    lastEvent = EVENT_NONE;
                     as_last_spin_zero = true;
-                    as_previous_action = EVENT_NONE;
+                    as_previous_action = EVENT_TSPIN_ZERO;
                 }
             }
             
             if (garbage > 0) {
-                garbagerising(engine, 8);
+                if (mod_ex != 0) {
+                    garbagerising(engine, 8);
+                } else {
+                    garbage_rising_amount = Math.min(garbage_rising_amount + 8, getTotalAmount(engine));
+                }
             }
             if (mod_as == 0) {
                 lastEvent = EVENT_NONE;
