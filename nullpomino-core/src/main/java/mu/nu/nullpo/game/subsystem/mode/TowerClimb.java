@@ -457,6 +457,7 @@ public class TowerClimb extends AbstractMode {
             }
         }
         current_permanent_lines = 0;
+        next_permanent_line_delay = 0;
         game_started = true;
         owner.bgmStatus.bgm = 0;
     }
