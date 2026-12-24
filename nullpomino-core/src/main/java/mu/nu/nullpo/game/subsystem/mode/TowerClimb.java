@@ -95,6 +95,12 @@ public class TowerClimb extends AbstractMode {
     private int as_previous_action_piece;
     private boolean as_last_spin_zero;
 
+    // Fatigue
+    private int fatigue_permanent_lines;
+    private int current_permanent_lines;
+    private float fatigue_damage_multipier;
+    private int next_permanent_line_delay;
+
     private int version;
 
     private boolean option_guideline;
@@ -140,6 +146,7 @@ public class TowerClimb extends AbstractMode {
         current_floor = 1;
         game_started = false;
         hyperspeed = false;
+        current_permanent_lines = 0;
 
         if (owner.replayMode) {
             loadSetting(owner.replayProp);
@@ -205,6 +212,68 @@ public class TowerClimb extends AbstractMode {
             amount += garbageEntries.get(i);
         }
         return amount;
+    }
+
+    private void setTimeFatigue(GameEngine engine) {
+        int time = engine.statistics.time;
+        int perm_lines = 0;
+        float damage_multipier = 1.0f;
+        
+        // reverse EX
+        if (mod_ex == 2) {
+            if (time >= return_frames_by_minutes(6.0f)) {
+                // garbage messier
+            } 
+            if (time >= return_frames_by_minutes(7.0f)) {
+                damage_multipier += 0.25;
+            } 
+            if (time >= return_frames_by_minutes(8.0f)) {
+                perm_lines += 3;
+            } 
+            if (time >= return_frames_by_minutes(9.0f)) {
+                damage_multipier += 0.25;
+            } 
+            if (time >= return_frames_by_minutes(10.0f)) {
+                perm_lines += 5;
+            } 
+            if (time >= return_frames_by_minutes(11.0f)) {
+                // garbage much messier
+            } 
+            if (time >= return_frames_by_minutes(12.0f)) {
+                perm_lines += 12;
+            } 
+        } else {
+            if (time >= return_frames_by_minutes(8.0f)) {
+                perm_lines += 2;
+            } 
+            if (time >= return_frames_by_minutes(9.0f)) {
+                damage_multipier += 0.25;
+            } 
+            if (time >= return_frames_by_minutes(10.0f)) {
+                perm_lines += 3;
+            } 
+            if (time >= return_frames_by_minutes(11.0f)) {
+                damage_multipier += 0.25;
+            } 
+            if (time >= return_frames_by_minutes(12.0f)) {
+                perm_lines += 5;
+            } 
+        }
+        fatigue_permanent_lines = perm_lines;
+        fatigue_damage_multipier = damage_multipier;
+    }
+
+    private void addPermanentLine(GameEngine engine) {
+        int time = engine.statistics.time;
+        if (time >= next_permanent_line_delay && current_permanent_lines < fatigue_permanent_lines) {
+            engine.field.addHurryupFloor(1, engine.getSkin());
+            current_permanent_lines += 1;
+            if (current_permanent_lines >= 8) {
+                next_permanent_line_delay = time + 60;
+            } else {
+                next_permanent_line_delay = time + 30;
+            }
+        }
     }
 
     private void setStartBgmlv(GameEngine engine) {
@@ -630,6 +699,10 @@ public class TowerClimb extends AbstractMode {
                     garbage_inteval = 6;
                 }
             }
+
+            // Fatigue
+            setTimeFatigue(engine);
+            addPermanentLine(engine);
         }
         
         updateGravity(engine);
