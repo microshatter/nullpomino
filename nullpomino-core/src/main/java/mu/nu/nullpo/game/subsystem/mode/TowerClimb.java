@@ -146,7 +146,6 @@ public class TowerClimb extends AbstractMode {
         current_floor = 1;
         game_started = false;
         hyperspeed = false;
-        current_permanent_lines = 0;
 
         if (owner.replayMode) {
             loadSetting(owner.replayProp);
@@ -457,6 +456,7 @@ public class TowerClimb extends AbstractMode {
                 recieveAttack(engine, 1);
             }
         }
+        current_permanent_lines = 0;
         game_started = true;
         owner.bgmStatus.bgm = 0;
     }
