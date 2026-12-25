@@ -439,6 +439,9 @@ public class TowerClimb extends AbstractMode {
         // engine.field.addHurryupFloor(10, engine.getSkin());
         lastHole = engine.random.nextInt(engine.field.getWidth());
         setSpeed(engine);
+        if (mod_nh > 0) {
+            engine.ruleopt.holdEnable = false;
+        }
         if (mod_as == 2) {
             for (int i = 0; i < 10; i++) {
                 // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
