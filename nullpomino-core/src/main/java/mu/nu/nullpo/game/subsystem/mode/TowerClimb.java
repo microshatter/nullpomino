@@ -68,6 +68,10 @@ public class TowerClimb extends AbstractMode {
 
     private int b2b;
 
+    // Garbage
+    private float per_line_change;
+    private float per_group_change;
+
     // CLimbing
     private int current_floor;
     private float altitude;
@@ -189,6 +193,7 @@ public class TowerClimb extends AbstractMode {
     }
 
     private void garbagerising(GameEngine engine, int lines) {
+        // sorry, current garbage rising rule is Tetra League ruleset
         int remaining_lines = lines;
         while (getTotalAmount(engine) > 0 && remaining_lines > 0) {
             engine.field.addSingleHoleGarbage(lastHole, PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
@@ -204,12 +209,60 @@ public class TowerClimb extends AbstractMode {
         engine.playSE("garbage");
     }
 
+    private void garbagerisingQP(GameEngine engine, int lines) {
+        int remaining_lines = lines;
+        while (getTotalAmount(engine) > 0 && remaining_lines > 0) {
+            engine.field.addSingleHoleGarbage(lastHole, PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
+            remaining_lines -= 1;
+            int groupGarbageRemain = garbageEntries.get(0) - 1;
+            garbageEntries.set(0, groupGarbageRemain);
+            if (engine.random.nextFloat(1.0f) <= per_line_change) {
+                lastHole = engine.random.nextInt(engine.field.getWidth());
+            }
+            if (groupGarbageRemain <= 0) {
+                garbageEntries.removeFirst();
+                if (engine.random.nextFloat(1.0f) <= per_group_change) {
+                    lastHole = engine.random.nextInt(engine.field.getWidth());
+                }
+            }
+        }
+        garbage = getTotalAmount(engine);
+        engine.playSE("garbage");
+    }
+
     private int getTotalAmount(GameEngine engine) {
         int amount = 0;
         for (int i = 0; i < garbageEntries.size(); i++) {
             amount += garbageEntries.get(i);
         }
         return amount;
+    }
+
+    private void setGarbageMesiness(GameEngine engine) {
+        int time = engine.statistics.time;
+        float x = 0.0f;
+        float y = 0.0f;
+        if (mod_ex > 0) {
+            x = current_floor * 0.05f;
+        } else {
+            x = current_floor * 0.03f;
+        }
+        if (mod_ms > 0) {
+            if (mod_ms == 1) {
+                x += 0.25f;
+            } else if (mod_ms == 2) {
+                x += 1;
+            }
+        }
+        if (mod_as == 2) {
+            x += 0.3f;
+        }
+        if (mod_ex == 2 && time >= return_frames_by_minutes(11.0f)) {
+            x = 1.0f;
+            y = 1.0f;
+        }
+        per_line_change = x;
+        per_group_change = y;
     }
 
     private void setTimeFatigue(GameEngine engine) {
@@ -693,6 +746,7 @@ public class TowerClimb extends AbstractMode {
             }
 
             // Garbage related
+            setGarbageMesiness(engine);
             if (garbage_rising_amount > 0) {
                 garbage_inteval = Math.max(0, --garbage_inteval);
                 if (garbage_inteval <= 0) {
