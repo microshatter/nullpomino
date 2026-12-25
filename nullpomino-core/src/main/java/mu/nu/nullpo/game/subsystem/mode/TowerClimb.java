@@ -55,22 +55,21 @@ public class TowerClimb extends AbstractMode {
 
     private int bgmlv;
 
+    // Garbage
     private int garbage;
     private int garbageSent;
     private List<Integer> garbageEntries;
     private int lastHole;
     private int garbage_inteval;
     private int garbage_rising_amount;
+    private float per_line_change;
+    private float per_group_change;
 
     private int lastEvent;
     private int lastCombo;
     private int lastPiece;
 
     private int b2b;
-
-    // Garbage
-    private float per_line_change;
-    private float per_group_change;
 
     // CLimbing
     private int current_floor;
