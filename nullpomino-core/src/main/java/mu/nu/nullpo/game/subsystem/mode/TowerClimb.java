@@ -445,10 +445,17 @@ public class TowerClimb extends AbstractMode {
                 recieveAttack(engine, 1);
             }
         }
-        if (mod_in == 2) {
-            for (int i = 0; i < 3; i++) {
-                // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
-                recieveAttack(engine, 1);
+        if (mod_in > 0) {
+            if (mod_in == 2) {
+                engine.blockHidden = 30;
+                engine.blockHiddenAnim = true;
+                for (int i = 0; i < 3; i++) {
+                    // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
+                    recieveAttack(engine, 1);
+                }
+            } else if (mod_in == 1) {
+                engine.blockHidden = 300;
+                engine.blockHiddenAnim = true;
             }
         }
         current_permanent_lines = 0;
