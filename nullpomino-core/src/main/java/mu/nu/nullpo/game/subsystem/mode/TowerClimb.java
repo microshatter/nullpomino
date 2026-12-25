@@ -271,6 +271,7 @@ public class TowerClimb extends AbstractMode {
             } else {
                 next_permanent_line_delay = time + 30;
             }
+            engine.playSE("garbage");
         }
     }
 
