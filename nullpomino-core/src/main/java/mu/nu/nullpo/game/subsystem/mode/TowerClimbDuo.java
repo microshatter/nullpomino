@@ -103,6 +103,9 @@ public class TowerClimbDuo extends AbstractMode {
     private float fatigue_damage_multipier;
     private int next_permanent_line_delay;
 
+    // Duo related
+    private int revives;
+
     private int version;
 
     private boolean option_guideline;
@@ -136,6 +139,7 @@ public class TowerClimbDuo extends AbstractMode {
         // Base Engine loader
         owner = engine.owner;
         receiver = engine.owner.receiver;
+        engine.gameoverAll = false;
 
         garbageSent = 0;
         garbage = 0;
@@ -249,6 +253,64 @@ public class TowerClimbDuo extends AbstractMode {
                 // garbage much messier
             } 
             if (time >= return_frames_by_minutes(12.0f)) {
+                perm_lines += 12;
+            }
+        } else if (mod_dp == 2) {
+            if (time >= return_frames_by_minutes(1.0f)) {
+                // garbage messier 5%
+            } 
+            if (time >= return_frames_by_minutes(1.5f)) {
+                // garbage messier 15%
+            } 
+            if (time >= return_frames_by_minutes(2.0f)) {
+                // garbage messier 30%
+            } 
+            if (time >= return_frames_by_minutes(2.5f)) {
+                // garbage messier 20%
+            } 
+            if (time >= return_frames_by_minutes(3.0f)) {
+                // garbage messier 0%
+            } 
+            if (time >= return_frames_by_minutes(3.5f)) {
+                // garbage messier 10%
+            } 
+            if (time >= return_frames_by_minutes(4.0f)) {
+                // garbage messier 25%
+            } 
+            if (time >= return_frames_by_minutes(4.5f)) {
+                // revive-diff + 3
+            } 
+            if (time >= return_frames_by_minutes(5.0f)) {
+                // garbage messier 10%
+            } 
+            if (time >= return_frames_by_minutes(5.5f)) {
+                perm_lines += 4;
+            } 
+            if (time >= return_frames_by_minutes(6.0f)) {
+                // garbage messier 30%
+            } 
+            if (time >= return_frames_by_minutes(6.5f)) {
+                // garbage messier 40%
+            } 
+            if (time >= return_frames_by_minutes(7.0f)) {
+                // garbage messier 50%
+            } 
+            if (time >= return_frames_by_minutes(7.5f)) {
+                // garbage messier 60%
+            } 
+            if (time >= return_frames_by_minutes(8.0f)) {
+                damage_multipier += 0.25;
+            } 
+            if (time >= return_frames_by_minutes(8.5f)) {
+                // REVIVE DISABLED with impossible X difficulty
+            } 
+            if (time >= return_frames_by_minutes(9.5f)) {
+                // garbage messier 20%
+            } 
+            if (time >= return_frames_by_minutes(10.0f)) {
+                // garbage messier 10%
+            } 
+            if (time >= return_frames_by_minutes(10.5f)) {
                 perm_lines += 12;
             } 
         } else {
@@ -466,6 +528,7 @@ public class TowerClimbDuo extends AbstractMode {
                 recieveAttack(engine, 1);
             }
         }
+        revives = 0;
         current_permanent_lines = 0;
         next_permanent_line_delay = 0;
         game_started = true;
