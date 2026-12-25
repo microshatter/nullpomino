@@ -89,7 +89,6 @@ public class TowerClimb extends AbstractMode {
     private int mod_dh; // Double Hole
     private int mod_in; // Invisible
     private int mod_as; // All Spin
-    private int mod_dp; // Duo, Unsupported
 
     private int as_previous_action;
     private int as_previous_action_piece;
@@ -342,14 +341,14 @@ public class TowerClimb extends AbstractMode {
             "DOUBLE HOLE", returnModEnableStatus(mod_dh),
             "INVISIBLE", returnModEnableStatus(mod_in),
             "ALL SPIN", returnModEnableStatus(mod_as),
-            "DUO", returnModEnableStatus(mod_dp)
+            "DUO", "OFF"
         );
     }
 
     @Override 
     public boolean onSetting(GameEngine engine, int playerID) {
         if (engine.owner.replayMode == false) {
-            int change = updateCursor(engine, 9, playerID);
+            int change = updateCursor(engine, 8, playerID);
 
             if (change != 0) {
                 engine.playSE("change");
@@ -397,11 +396,6 @@ public class TowerClimb extends AbstractMode {
                         mod_as += change;
                         if (mod_as < 0) mod_as = 2;
                         if (mod_as > 2) mod_as = 0;
-                        break;
-                   	case 9:
-                        mod_dp += change;
-                        if (mod_dp < 0) mod_dp = 2;
-                        if (mod_dp > 2) mod_dp = 0;
                         break;
                 }
             }
