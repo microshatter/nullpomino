@@ -552,11 +552,13 @@ public class TowerClimb extends AbstractMode {
                 saveSetting(owner.modeConfig);
                 receiver.saveModeConfig(owner.modeConfig);
                 owner.bgmStatus.bgm = current_floor - 1;
+                menuTime = 0;
                 return false;
             }
 
             if (engine.ctrl.isPush(Controller.BUTTON_B))  {
                 engine.quitflag = true;
+                menuTime = 0;
             }
 
             menuTime++;
@@ -566,6 +568,7 @@ public class TowerClimb extends AbstractMode {
 
             if (menuTime >= 60) {
                 owner.bgmStatus.bgm = current_floor - 1;
+                menuTime = 0;
                 return false;
             }
         }
