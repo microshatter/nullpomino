@@ -213,6 +213,15 @@ public class TowerClimb extends AbstractMode {
             engine.playSE("danger");
         }
     }
+        
+    private void recieveInstantAttack(GameEngine engine, int amount) {
+        if (amount <= 0) return;
+        garbageEntries.add(amount);
+        garbage += amount;
+        if (garbage >= 4) {
+            engine.playSE("danger");
+        }
+    }
 
     private int garbagecancel(GameEngine engine, int amount) {
         int remaining_lines = amount;
@@ -601,7 +610,7 @@ public class TowerClimb extends AbstractMode {
         if (mod_as == 2) {
             for (int i = 0; i < 10; i++) {
                 // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
-                recieveAttack(engine, 1);
+                recieveInstantAttack(engine, 1);
             }
         }
         if (mod_in > 0) {
@@ -610,7 +619,7 @@ public class TowerClimb extends AbstractMode {
                 engine.blockHiddenAnim = true;
                 for (int i = 0; i < 3; i++) {
                     // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
-                    recieveAttack(engine, 1);
+                    recieveInstantAttack(engine, 1);
                 }
             } else if (mod_in == 1) {
                 engine.blockHidden = 300;

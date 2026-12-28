@@ -499,6 +499,16 @@ public class TowerClimbDuo extends AbstractMode {
             engine.playSE("danger");
         }
     }
+        
+    private void recieveInstantAttack(GameEngine engine, int amount) {
+        if (amount <= 0) return;
+        int playerID = engine.playerID;
+        garbageEntries[playerID].add(amount);
+        garbage[playerID] += amount;
+        if (garbage[playerID] >= 4) {
+            engine.playSE("danger");
+        }
+    }
 
     private int garbagecancel(GameEngine engine, int amount) {
         int playerID = engine.playerID;
@@ -1529,7 +1539,7 @@ public class TowerClimbDuo extends AbstractMode {
         if (mod_as[playerID] == 2) {
             for (int i = 0; i < 10; i++) {
                 // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
-                recieveAttack(engine, 1);
+                recieveInstantAttack(engine, 1);
             }
         }
         if (mod_in[playerID] > 0) {
@@ -1538,7 +1548,7 @@ public class TowerClimbDuo extends AbstractMode {
                 engine.blockHiddenAnim = true;
                 for (int i = 0; i < 3; i++) {
                     // engine.field.addSingleHoleGarbage(engine.random.nextInt(engine.field.getWidth()), PLAYER_COLOR_BLOCK, engine.getSkin(), 1);
-                    recieveAttack(engine, 1);
+                    recieveInstantAttack(engine, 1);
                 }
             } else if (mod_in[playerID] == 1) {
                 engine.blockHidden = 300;
@@ -1568,7 +1578,6 @@ public class TowerClimbDuo extends AbstractMode {
         else {
             if (playerID == 0 && ((reviveTargetPlayer >= 0) || dead[0] || dead[1])) {
                 renderRevivePanel(engine);
-                return;
             }
 
             int time = gameTime;
@@ -1581,8 +1590,10 @@ public class TowerClimbDuo extends AbstractMode {
                 pps = (float)(pieces * 60.0) / (float)gameTime;
             }
 
-            receiver.drawScoreFont(engine, playerID, 0, 3, "KO'S", EventReceiver.COLOR_BLUE);
-            receiver.drawScoreFont(engine, playerID, 0, 4, String.valueOf(kos));
+            if (!(playerID == 0 && ((reviveTargetPlayer >= 0) || dead[0] || dead[1]))) {
+                receiver.drawScoreFont(engine, playerID, 0, 3, "KO'S", EventReceiver.COLOR_BLUE);
+                receiver.drawScoreFont(engine, playerID, 0, 4, String.valueOf(kos));
+            }
             
             receiver.drawScoreFont(engine, playerID, 0, 6, "PPS", EventReceiver.COLOR_BLUE);
             receiver.drawScoreFont(engine, playerID, 0, 7, String.format("%.2f", pps));
