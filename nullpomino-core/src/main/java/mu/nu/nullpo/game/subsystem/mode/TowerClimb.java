@@ -209,6 +209,9 @@ public class TowerClimb extends AbstractMode {
         if (amount <= 0) return;
         garbageEntries.add(amount);
         garbage += amount;
+        if (garbage >= 4) {
+            engine.playSE("danger");
+        }
     }
 
     private int garbagecancel(GameEngine engine, int amount) {

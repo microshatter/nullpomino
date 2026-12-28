@@ -495,6 +495,9 @@ public class TowerClimbDuo extends AbstractMode {
         int playerID = engine.playerID;
         garbageEntries[playerID].add(amount);
         garbage[playerID] += amount;
+        if (garbage[playerID] >= 4) {
+            engine.playSE("danger");
+        }
     }
 
     private int garbagecancel(GameEngine engine, int amount) {
