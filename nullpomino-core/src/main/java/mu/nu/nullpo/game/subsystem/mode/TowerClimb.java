@@ -319,27 +319,27 @@ public class TowerClimb extends AbstractMode {
         // reverse EX
         if (mod_ex == 2) {
             if (time >= return_frames_by_minutes(6.0f) && time <= (return_frames_by_minutes(6.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR POWER SLIPS…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR POWER SLIPS...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE RECEIVED BECOMES MESSIER");
             } 
             if (time >= return_frames_by_minutes(7.0f) && time <= (return_frames_by_minutes(7.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "WHISPERS OF DISCONTENT SPREAD…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "WHISPERS OF DISCONTENT SPREAD...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             } 
             if (time >= return_frames_by_minutes(8.0f) && time <= (return_frames_by_minutes(8.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "PROTESTERS LINE THE STREETS…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "PROTESTERS LINE THE STREETS...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+3 PERMANENT LINES");
             } 
             if (time >= return_frames_by_minutes(9.0f) && time <= (return_frames_by_minutes(9.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CLOSEST ALLIES DEFECT…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CLOSEST ALLIES DEFECT...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             } 
             if (time >= return_frames_by_minutes(10.0f) && time <= (return_frames_by_minutes(10.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "PARANOIA CLOUDS YOUR JUDGEMENT…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "PARANOIA CLOUDS YOUR JUDGEMENT...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+5 PERMANENT LINES");
             } 
             if (time >= return_frames_by_minutes(11.0f) && time <= (return_frames_by_minutes(11.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "THE REVOLUTION HAS BEGUN…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "THE REVOLUTION HAS BEGUN...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE RECEIVED BECOMES MUCH MESSIER");
             } 
             if (time >= return_frames_by_minutes(12.0f) && time <= (return_frames_by_minutes(12.0f) + return_frames_by_seconds(5))) {
@@ -348,19 +348,19 @@ public class TowerClimb extends AbstractMode {
             } 
         } else {
             if (time >= return_frames_by_minutes(8.0f) && time <= (return_frames_by_minutes(8.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "FATIGUE SETS IN…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "FATIGUE SETS IN...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+2 PERMANENT LINES");
             }
             if (time >= return_frames_by_minutes(9.0f) && time <= (return_frames_by_minutes(9.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR BODY GROWS WEAK…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR BODY GROWS WEAK...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             }
             if (time >= return_frames_by_minutes(10.0f) && time <= (return_frames_by_minutes(10.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "ALL SENSES BLUR TOGETHER…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "ALL SENSES BLUR TOGETHER...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+3 PERMANENT LINES");
             }
             if (time >= return_frames_by_minutes(11.0f) && time <= (return_frames_by_minutes(11.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CONSCIOUSNESS FADES…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CONSCIOUSNESS FADES...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             }
             if (time >= return_frames_by_minutes(12.0f) && time <= (return_frames_by_minutes(12.0f) + return_frames_by_seconds(5))) {

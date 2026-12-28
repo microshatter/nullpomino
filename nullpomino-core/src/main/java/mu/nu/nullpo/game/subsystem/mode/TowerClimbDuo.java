@@ -702,27 +702,27 @@ public class TowerClimbDuo extends AbstractMode {
         // reverse EX
         if (mod_ex[0] == 2) {
             if (time >= return_frames_by_minutes(6.0f) && time <= (return_frames_by_minutes(6.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR POWER SLIPS…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR POWER SLIPS...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE RECEIVED BECOMES MESSIER");
             } 
             if (time >= return_frames_by_minutes(7.0f) && time <= (return_frames_by_minutes(7.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "WHISPERS OF DISCONTENT SPREAD…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "WHISPERS OF DISCONTENT SPREAD...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             } 
             if (time >= return_frames_by_minutes(8.0f) && time <= (return_frames_by_minutes(8.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "PROTESTERS LINE THE STREETS…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "PROTESTERS LINE THE STREETS...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+3 PERMANENT LINES");
             } 
             if (time >= return_frames_by_minutes(9.0f) && time <= (return_frames_by_minutes(9.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CLOSEST ALLIES DEFECT…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CLOSEST ALLIES DEFECT...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             } 
             if (time >= return_frames_by_minutes(10.0f) && time <= (return_frames_by_minutes(10.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "PARANOIA CLOUDS YOUR JUDGEMENT…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "PARANOIA CLOUDS YOUR JUDGEMENT...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+5 PERMANENT LINES");
             } 
             if (time >= return_frames_by_minutes(11.0f) && time <= (return_frames_by_minutes(11.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "THE REVOLUTION HAS BEGUN…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "THE REVOLUTION HAS BEGUN...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE RECEIVED BECOMES MUCH MESSIER");
             } 
             if (time >= return_frames_by_minutes(12.0f) && time <= (return_frames_by_minutes(12.0f) + return_frames_by_seconds(5))) {
@@ -731,27 +731,27 @@ public class TowerClimbDuo extends AbstractMode {
             } 
         } else if (mod_dp == 2) {
             if (time >= return_frames_by_minutes(1.0f) && time <= (return_frames_by_minutes(1.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "THE RELATIONSHIP STAGNATES…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "THE RELATIONSHIP STAGNATES...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES A BIT MESSIER");
             }
             if (time >= return_frames_by_minutes(1.5f) && time <= (return_frames_by_minutes(1.5f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "INSECURITIES GROW STRONGER…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "INSECURITIES GROW STRONGER...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MESSIER");
             }
             if (time >= return_frames_by_minutes(2.0f) && time <= (return_frames_by_minutes(2.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "PARTNER FEELS NEGLECTED…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "P2 FEELS NEGLECTED...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MUCH MESSIER");
             }
             if (time >= return_frames_by_minutes(2.5f) && time <= (return_frames_by_minutes(2.5f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "SELF SUCCESSFULLY APOLOGIZES…?");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "P1 SUCCESSFULLY APOLOGIZES...?");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES A BIT CLEANER");
             }
             if (time >= return_frames_by_minutes(3.0f) && time <= (return_frames_by_minutes(3.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "THINGS ARE BACK TO HOW THEY SHOULD BE…!");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "THINGS ARE BACK TO HOW THEY SHOULD BE...!");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MUCH CLEANER");
             }
             if (time >= return_frames_by_minutes(3.5f) && time <= (return_frames_by_minutes(3.5f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "THE WEIGHT OF WORDS UNSPOKEN…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "THE WEIGHT OF WORDS UNSPOKEN...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MESSIER");
             }
             if (time >= return_frames_by_minutes(4.0f) && time <= (return_frames_by_minutes(4.0f) + return_frames_by_seconds(5))) {
@@ -763,7 +763,7 @@ public class TowerClimbDuo extends AbstractMode {
                 receiver.drawMenuFont(engine, playerID, 0, 1, "REVIVE DIFFICULTY INCREASED");
             }
             if (time >= return_frames_by_minutes(5.0f) && time <= (return_frames_by_minutes(5.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "PARTNER MAKES THE SAME PROMISE AGAIN…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "P2 MAKES THE SAME PROMISE AGAIN...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES CLEANER");
             }
             if (time >= return_frames_by_minutes(5.5f) && time <= (return_frames_by_minutes(5.5f) + return_frames_by_seconds(5))) {
@@ -771,23 +771,23 @@ public class TowerClimbDuo extends AbstractMode {
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+4 PERMANENT GARBAGE");
             }
             if (time >= return_frames_by_minutes(6.0f) && time <= (return_frames_by_minutes(6.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "SOME HABITS CAN'T BE BROKEN…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "SOME HABITS CAN'T BE BROKEN...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MUCH MESSIER");
             }
             if (time >= return_frames_by_minutes(6.5f) && time <= (return_frames_by_minutes(6.5f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "ALL TRUST HAS WITHERED AWAY…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "ALL TRUST HAS WITHERED AWAY...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MESSIER");
             }
             if (time >= return_frames_by_minutes(7.0f) && time <= (return_frames_by_minutes(7.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "SELF SETS AN ULTIMATUM…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "P1 SETS AN ULTIMATUM...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MESSIER");
             }
             if (time >= return_frames_by_minutes(7.5f) && time <= (return_frames_by_minutes(7.5f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "PARTNER CONTEMPLATES THEIR WASTED EFFORT…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "P2 CONTEMPLATES THEIR WASTED EFFORT...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MESSIER");
             }
             if (time >= return_frames_by_minutes(8.0f) && time <= (return_frames_by_minutes(8.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "ONE LAST PAINFUL ARGUMENT…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "ONE LAST PAINFUL ARGUMENT...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             }
             if (time >= return_frames_by_minutes(8.5f) && time <= (return_frames_by_minutes(8.5f) + return_frames_by_seconds(5))) {
@@ -799,28 +799,28 @@ public class TowerClimbDuo extends AbstractMode {
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES MUCH CLEANER");
             }
             if (time >= return_frames_by_minutes(10.0f) && time <= (return_frames_by_minutes(10.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "WHAT IF…?");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "WHAT IF...?");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "GARBAGE BECOMES A BIT CLEANER");
             }
             if (time >= return_frames_by_minutes(10.5f) && time <= (return_frames_by_minutes(10.5f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+12 PERMANENT LINES");
             }
         } else {
             if (time >= return_frames_by_minutes(8.0f) && time <= (return_frames_by_minutes(8.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "FATIGUE SETS IN…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "FATIGUE SETS IN...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+2 PERMANENT LINES");
             }
             if (time >= return_frames_by_minutes(9.0f) && time <= (return_frames_by_minutes(9.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR BODY GROWS WEAK…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR BODY GROWS WEAK...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             }
             if (time >= return_frames_by_minutes(10.0f) && time <= (return_frames_by_minutes(10.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "ALL SENSES BLUR TOGETHER…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "ALL SENSES BLUR TOGETHER...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "+3 PERMANENT LINES");
             }
             if (time >= return_frames_by_minutes(11.0f) && time <= (return_frames_by_minutes(11.0f) + return_frames_by_seconds(5))) {
-                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CONSCIOUSNESS FADES…");
+                receiver.drawMenuFont(engine, playerID, 0, 0, "YOUR CONSCIOUSNESS FADES...");
                 receiver.drawMenuFont(engine, playerID, 0, 1, "RECEIVE 25% MORE GARBAGE");
             }
             if (time >= return_frames_by_minutes(12.0f) && time <= (return_frames_by_minutes(12.0f) + return_frames_by_seconds(5))) {
