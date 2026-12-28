@@ -169,12 +169,33 @@ public class TowerClimb extends AbstractMode {
             loadSetting(owner.replayProp);
         } else {
             version = CURRENT_VERSION;
+            loadSetting(owner.modeConfig);
         }
     }
 
-    protected void loadSetting(CustomProperties prop) {}
+    protected void loadSetting(CustomProperties prop) {
+        option_guideline = prop.getProperty("towerclimb.guideline", false);
+        mod_ex = prop.getProperty("towerclimb.modEX", 0);
+        mod_nh = prop.getProperty("towerclimb.modNH", 0);
+        mod_ms = prop.getProperty("towerclimb.modMS", 0);
+        mod_gv = prop.getProperty("towerclimb.modGV", 0);
+        mod_vl = prop.getProperty("towerclimb.modVL", 0);
+        mod_dh = prop.getProperty("towerclimb.modDH", 0);
+        mod_in = prop.getProperty("towerclimb.modIN", 0);
+        mod_as = prop.getProperty("towerclimb.modAS", 0);
+    }
 
-    protected void saveSetting(CustomProperties prop) {}
+    protected void saveSetting(CustomProperties prop) {
+        prop.setProperty("towerclimb.guideline", option_guideline);
+        prop.setProperty("towerclimb.modEX", mod_ex);
+        prop.setProperty("towerclimb.modNH", mod_nh);
+        prop.setProperty("towerclimb.modMS", mod_ms);
+        prop.setProperty("towerclimb.modGV", mod_gv);
+        prop.setProperty("towerclimb.modVL", mod_vl);
+        prop.setProperty("towerclimb.modDH", mod_dh);
+        prop.setProperty("towerclimb.modIN", mod_in);
+        prop.setProperty("towerclimb.modAS", mod_as);
+    }
     
     private void sendAttack(GameEngine engine, int amount) {
         if (amount <= 0) return;
@@ -528,6 +549,8 @@ public class TowerClimb extends AbstractMode {
 
             if (engine.ctrl.isPush(Controller.BUTTON_A) && (menuTime >= 5)) {
                 engine.playSE("decide");
+                saveSetting(owner.modeConfig);
+                receiver.saveModeConfig(owner.modeConfig);
                 owner.bgmStatus.bgm = current_floor - 1;
                 return false;
             }
@@ -1042,5 +1065,7 @@ public class TowerClimb extends AbstractMode {
     }
 
     @Override
-    public void saveReplay(GameEngine engine, int playerID, CustomProperties prop) {}
+    public void saveReplay(GameEngine engine, int playerID, CustomProperties prop) {
+        saveSetting(prop);
+    }
 }

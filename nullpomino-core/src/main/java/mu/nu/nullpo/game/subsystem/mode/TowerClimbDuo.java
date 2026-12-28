@@ -2115,5 +2115,7 @@ public class TowerClimbDuo extends AbstractMode {
     }
 
     @Override
-    public void saveReplay(GameEngine engine, int playerID, CustomProperties prop) {}
+    public void saveReplay(GameEngine engine, int playerID, CustomProperties prop) {
+        saveSetting(prop);
+    }
 }
