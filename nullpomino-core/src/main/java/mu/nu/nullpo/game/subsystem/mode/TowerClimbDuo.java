@@ -1640,7 +1640,7 @@ public class TowerClimbDuo extends AbstractMode {
             receiver.drawScoreFont(engine, playerID, 6, 18, String.format("%d", current_floor));
             
             receiver.drawScoreFont(engine, playerID, 0, 19, "ALT", EventReceiver.COLOR_BLUE);
-            receiver.drawScoreFont(engine, playerID, 4, 19, String.format("%.1f", altitude));
+            receiver.drawScoreFont(engine, playerID, 4, 19, String.format("%.1f", altitude), isHeightLocked() ? EventReceiver.COLOR_RED : EventReceiver.COLOR_WHITE);
             
 
             String rank_str = String.format("%d %.1f/%d", speed_rank, speed_exp, 4 * speed_rank);
@@ -1809,21 +1809,25 @@ public class TowerClimbDuo extends AbstractMode {
                 engine.playSE("regret");
             }
         } else if (speed_exp >= nextRankXP) {
-            speed_exp -= nextRankXP;
-            last_rank_change_was_promote = true;
-            speed_rank_locked_until = time + Math.max(60, 60 * (5 - promotion_fatigue));
-            promotion_fatigue++;
-            rank++;
-            engine.playSE("cool");
+            if (mod_dp == 2 && rank >= 4) {
+                speed_exp = nextRankXP;           
+            } else {
+                speed_exp -= nextRankXP;
+                last_rank_change_was_promote = true;
+                speed_rank_locked_until = time + Math.max(60, 60 * (5 - promotion_fatigue));
+                promotion_fatigue++;
+                rank++;
+                engine.playSE("cool");
+            }
         }
 
         if (last_rank_change_was_promote && speed_exp >= 2 * (rank - 1)) {
             promotion_fatigue = 0;
         }
 
-        if (heightLocked && rank > 4) rank = 4;
+        if (mod_dp == 2 && rank > 4) rank = 4;
         speed_rank = (int)(rank + speed_exp / (4 * rank));
-        if (heightLocked && speed_rank > 4) speed_rank = 4;
+        if (mod_dp == 2 && speed_rank > 4) speed_rank = 4;
 
         if (hyperspeed) {
             if (speed_rank <= 6) hyperspeed = false;
