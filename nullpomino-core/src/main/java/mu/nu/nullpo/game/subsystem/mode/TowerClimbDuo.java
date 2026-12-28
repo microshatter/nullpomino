@@ -273,6 +273,7 @@ public class TowerClimbDuo extends AbstractMode {
     private int[] garbage_rising_amount;
     private float[] per_line_change;
     private float[] per_group_change;
+    private float[] backfirePending;
 
     private int[] lastEvent;
     private int[] lastCombo;
@@ -377,6 +378,7 @@ public class TowerClimbDuo extends AbstractMode {
             garbage_rising_amount = new int[MAX_PLAYERS];
             per_line_change = new float[MAX_PLAYERS];
             per_group_change = new float[MAX_PLAYERS];
+            backfirePending = new float[MAX_PLAYERS];
             lastEvent = new int[MAX_PLAYERS];
             lastCombo = new int[MAX_PLAYERS];
             lastPiece = new int[MAX_PLAYERS];
@@ -422,6 +424,7 @@ public class TowerClimbDuo extends AbstractMode {
                 garbage_rising_amount[i] = 0;
                 per_line_change[i] = 0;
                 per_group_change[i] = 0;
+                backfirePending[i] = 0;
                 lastEvent[i] = EVENT_NONE;
                 lastCombo[i] = 0;
                 lastPiece[i] = 0;
@@ -508,6 +511,24 @@ public class TowerClimbDuo extends AbstractMode {
         if (garbage[playerID] >= 4) {
             engine.playSE("danger");
         }
+    }
+
+    private void applyBackfire(GameEngine engine, int playerID, int amount) {
+        if (mod_dp != 2 || amount <= 0) return;
+        backfirePending[playerID] += amount * 0.5f;
+        int lines = (int) backfirePending[playerID];
+        if (lines <= 0) return;
+        backfirePending[playerID] -= lines;
+
+        int other = 1 - playerID;
+        int targetID = (other >= 0 && other < MAX_PLAYERS && alive[other]) ? other : playerID;
+        GameEngine target = owner.engine[targetID];
+        if (target == null || target.field == null) return;
+        int width = target.field.getWidth();
+        for (int i = 0; i < lines; i++) {
+            target.field.addSingleHoleGarbage(target.random.nextInt(width), PLAYER_COLOR_BLOCK, target.getSkin(), 1);
+        }
+        target.playSE("garbage");
     }
 
     private int garbagecancel(GameEngine engine, int amount) {
@@ -994,6 +1015,7 @@ public class TowerClimbDuo extends AbstractMode {
         lastCombo[playerID] = 0;
         lastPiece[playerID] = 0;
         b2b[playerID] = 0;
+        backfirePending[playerID] = 0;
         as_previous_action[playerID] = EVENT_NONE;
         as_previous_action_piece[playerID] = 0;
         as_last_spin_zero[playerID] = false;
@@ -1557,6 +1579,7 @@ public class TowerClimbDuo extends AbstractMode {
         }
         current_permanent_lines[playerID] = 0;
         next_permanent_line_delay[playerID] = 0;
+        backfirePending[playerID] = 0;
         lastHoldTotal[playerID] = engine.statistics.totalHoldUsed;
         lastRotateTotal[playerID] = engine.statistics.totalPieceRotate;
         lastLockHoldTotal[playerID] = engine.statistics.totalHoldUsed;
@@ -2000,6 +2023,8 @@ public class TowerClimbDuo extends AbstractMode {
             if (pts > 0) {
                 sendAttack(engine, pts);
             }
+
+            applyBackfire(engine, playerID, original_attack);
 
             if (cancelled > 0 && mod_ex[playerID] == 0) {
                 speed_exp += cancelled + 0.05;
