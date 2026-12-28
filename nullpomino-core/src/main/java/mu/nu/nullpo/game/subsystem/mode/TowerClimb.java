@@ -493,6 +493,8 @@ public class TowerClimb extends AbstractMode {
         setSpeed(engine);
         if (mod_nh > 0) {
             engine.ruleopt.holdEnable = false;
+        } else {
+            engine.ruleopt.holdEnable = true;
         }
         if (mod_as == 2) {
             for (int i = 0; i < 10; i++) {
