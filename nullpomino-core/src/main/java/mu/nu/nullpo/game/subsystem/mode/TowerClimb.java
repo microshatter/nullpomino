@@ -114,7 +114,23 @@ public class TowerClimb extends AbstractMode {
         return seconds * 60;
     }
     
+    private int return_frames_by_seconds(Float seconds) {
+        return (int) (seconds * 60);
+    }
+    
+    private int return_frames_by_seconds(Double seconds) {
+        return (int) (seconds * 60);
+    }
+    
+    private int return_frames_by_minutes(int minutes) {
+        return minutes * 3600;
+    }
+    
     private int return_frames_by_minutes(Float minutes) {
+        return (int) (minutes * 3600);
+    }
+    
+    private int return_frames_by_minutes(Double minutes) {
         return (int) (minutes * 3600);
     }
 
