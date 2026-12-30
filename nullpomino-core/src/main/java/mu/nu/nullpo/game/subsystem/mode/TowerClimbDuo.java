@@ -528,6 +528,8 @@ public class TowerClimbDuo extends AbstractMode {
         for (int i = 0; i < lines; i++) {
             target.field.addSingleHoleGarbage(target.random.nextInt(width), PLAYER_COLOR_BLOCK, target.getSkin(), 1);
         }
+        // Keep the partner's active piece aligned with the pushed-up field
+        target.syncActivePieceWithFieldPushUp();
         target.playSE("garbage");
     }
 

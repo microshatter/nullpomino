@@ -1497,6 +1497,23 @@ public class GameEngine {
 	}
 
 	/**
+	 * Moves the ghost piece up with rows pushed up from the bottom of the field
+	 * (rising garbage, permanent lines, backfire, etc.).
+	 * If the ghost ends up above the active piece, the piece is pushed up to it.
+	 */
+	public void syncActivePieceWithFieldPushUp() {
+		if(field == null) return;
+		int lines = field.consumePushUpLines();
+		if((lines > 0) && (stat == Status.MOVE) && (statc[0] > 0) && (nowPieceObject != null)) {
+			nowPieceBottomY -= lines;
+			if(nowPieceBottomY < nowPieceY) {
+				nowPieceY = nowPieceBottomY;
+				nowPieceBottomY = nowPieceObject.getBottom(nowPieceX, nowPieceY, field);
+			}
+		}
+	}
+
+	/**
 	 * fieldOfBlock stateUpdate
 	 */
 	public void fieldUpdate() {
@@ -1734,6 +1751,9 @@ public class GameEngine {
 		//  button input timeUpdates
 		ctrl.updateButtonTime();
 
+		// Keep the active piece aligned with any external field push-ups (e.g. partner backfire)
+		syncActivePieceWithFieldPushUp();
+
 		// 最初の処理
 		if(owner.mode != null) owner.mode.onFirst(this, playerID);
 		owner.receiver.onFirst(this, playerID);
@@ -1798,6 +1818,9 @@ public class GameEngine {
 		if(owner.mode != null) owner.mode.onLast(this, playerID);
 		owner.receiver.onLast(this, playerID);
 		if((ai != null) && (!owner.replayMode || owner.replayRerecord)) ai.onLast(this, playerID);
+
+		// Keep the active piece aligned with rows pushed up during onLast
+		syncActivePieceWithFieldPushUp();
 
 		// TimerIncrease
 		if(gameActive && timerActive) {
@@ -2136,6 +2159,8 @@ public class GameEngine {
 
 			nowPieceBottomY = nowPieceObject.getBottom(nowPieceX, nowPieceY, field);
 			nowPieceColorOverride = -1;
+			// Push-ups before spawn are already reflected in the spawn position
+			field.consumePushUpLines();
 
 			if(itemRollRollEnable) nowPieceColorOverride = Block.BLOCK_COLOR_GRAY;
 
@@ -2424,15 +2449,15 @@ public class GameEngine {
 					(nowPieceY < nowPieceBottomY) )
 				{
 					harddropFall += nowPieceBottomY - nowPieceY;
-	
+
 					if(nowPieceY != nowPieceBottomY) {
 						nowPieceY = nowPieceBottomY;
 						playSE("harddrop");
 					}
-	
+
 					if(owner.mode != null) owner.mode.afterHardDropFall(this, playerID, harddropFall);
 					owner.receiver.afterHardDropFall(this, playerID, harddropFall);
-	
+
 					lastmove = LastMove.FALL_SELF;
 					if(ruleopt.lockresetFall == true) {
 						lockDelayNow = 0;
@@ -2441,7 +2466,7 @@ public class GameEngine {
 						extendedRotateCount = 0;
 					}
 				}
-	
+
 				if(!ruleopt.softdropGravitySpeedLimit || (ruleopt.softdropSpeed < 1.0f)) {
 					// Old Soft Drop codes
 					if( (ctrl.isPress(getDown()) == true) &&
@@ -2454,7 +2479,7 @@ public class GameEngine {
 							gcount += (int)(speed.gravity * ruleopt.softdropSpeed);
 						else
 							gcount += (int)(speed.denominator * ruleopt.softdropSpeed);
-	
+
 						softdropUsed = true;
 					}
 				} else {
@@ -2471,7 +2496,7 @@ public class GameEngine {
 							// gcount += (int)(speed.denominator * ruleopt.softdropSpeed);
 							gcount = (int)(speed.denominator * ruleopt.softdropSpeed);
 						}
-	
+
 						softdropUsed = true;
 					} else {
 						// Fall
@@ -2480,7 +2505,7 @@ public class GameEngine {
 					}
 				}
 			}
-			
+
 			if((ending == 0) || (staffrollEnableStatistics)) statistics.totalPieceActiveTime++;
 		}
 

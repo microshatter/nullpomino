@@ -102,6 +102,9 @@ public class Field implements Serializable {
 	/** HURRY UPOf groundcount */
 	protected int hurryupFloorLines;
 
+	/** Rows pushed up since the engine last consumed them */
+	protected int pendingPushUpLines;
+
 	/** Presence or absence of a ceiling */
 	public boolean ceiling;
 
@@ -177,6 +180,7 @@ public class Field implements Serializable {
 		lineflag_field = new boolean[height];
 		lineflag_hidden = new boolean[hidden_height];
 		hurryupFloorLines = 0;
+		pendingPushUpLines = 0;
 
 		colorClearExtraCount = 0;
 		colorsCleared = 0;
@@ -210,6 +214,7 @@ public class Field implements Serializable {
 		lineflag_field = new boolean[height];
 		lineflag_hidden = new boolean[hidden_height];
 		hurryupFloorLines = f.hurryupFloorLines;
+		pendingPushUpLines = 0;
 
 		colorClearExtraCount = f.colorClearExtraCount;
 		colorsCleared = f.colorsCleared;
@@ -1326,6 +1331,7 @@ public class Field implements Serializable {
 	 * @param lines shifting stagecount
 	 */
 	public void pushUp(int lines) {
+		if(lines > 0) pendingPushUpLines += lines;
 		for(int k = 0; k < lines; k++) {
 			for(int i = (hidden_height * -1); i < getHeightWithoutHurryupFloor() - 1; i++) {
 				// BlockA1Copy from the bottom stage
@@ -1351,6 +1357,16 @@ public class Field implements Serializable {
 	 */
 	public void pushUp() {
 		pushUp(1);
+	}
+
+	/**
+	 * Returns and clears the number of rows pushed up since the last call.
+	 * @return Rows pushed up
+	 */
+	public int consumePushUpLines() {
+		int lines = pendingPushUpLines;
+		pendingPushUpLines = 0;
+		return lines;
 	}
 
 	/**

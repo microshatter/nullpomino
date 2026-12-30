@@ -555,22 +555,17 @@ public class DigChallengeMode extends NetDummyMode {
 				}
 
 				if((engine.stat == GameEngine.Status.MOVE) && (engine.nowPieceObject != null)) {
-					if(engine.nowPieceObject.checkCollision(engine.nowPieceX, engine.nowPieceY, engine.field)) {
-						// Push up the current piece
-						while(engine.nowPieceObject.checkCollision(engine.nowPieceX, engine.nowPieceY, engine.field)) {
-							engine.nowPieceY--;
-						}
+					boolean wasVisible = engine.nowPieceObject.canPlaceToVisibleField(engine.nowPieceX, engine.nowPieceY, engine.field);
 
-						// Pushed out from the visible part of the field
-						if(!engine.nowPieceObject.canPlaceToVisibleField(engine.nowPieceX, engine.nowPieceY, engine.field)) {
-							engine.stat = GameEngine.Status.GAMEOVER;
-							engine.resetStatc();
-							engine.gameEnded();
-						}
+					// Keep the current piece aligned with rows pushed up by the new garbage
+					engine.syncActivePieceWithFieldPushUp();
+
+					// Pushed out from the visible part of the field
+					if(wasVisible && !engine.nowPieceObject.canPlaceToVisibleField(engine.nowPieceX, engine.nowPieceY, engine.field)) {
+						engine.stat = GameEngine.Status.GAMEOVER;
+						engine.resetStatc();
+						engine.gameEnded();
 					}
-
-					// Update ghost position
-					engine.nowPieceBottomY = engine.nowPieceObject.getBottom(engine.nowPieceX, engine.nowPieceY, engine.field);
 
 					// NET: Send piece movement
 					if(netIsNetPlay && !netIsWatch && (netNumSpectators > 0)) netSendPieceMovement(engine, true);
